@@ -42,11 +42,20 @@ test("shows two offers and four process steps, with no availability line", async
   }
 });
 
-test("renders the four visible client-work cards, all captured", async ({ page }) => {
+test("renders the five visible client-work cards, all captured", async ({ page }) => {
   await page.goto("/services");
 
   const articles = page.getByRole("article");
-  await expect(articles).toHaveCount(4);
+  await expect(articles).toHaveCount(5);
+  await expect(page.getByText("5 client builds")).toBeVisible();
+
+  const nera = articles.filter({ has: page.getByRole("heading", { name: "NERA", exact: true }) });
+  await expect(nera.getByRole("link", { name: "Open NERA" })).toHaveAttribute(
+    "href",
+    "https://jjsh4b-ad.myshopify.com/",
+  );
+  await expect(nera.locator("video source")).toHaveAttribute("src", "/media/client-work/nera.webm");
+  await expect(nera.locator("video")).toHaveAccessibleDescription(/Winter 2026 lookbook/);
 
   const madar = page.getByRole("article").filter({ hasText: "Madar Wears" });
   const laGlosse = page.getByRole("article").filter({ hasText: "La Glosse" });
@@ -169,11 +178,17 @@ test.describe("without JavaScript", () => {
     expect(response?.status()).toBe(200);
 
     await expect(page.getByRole("heading", { level: 1 })).toBeVisible();
-    await expect(page.getByRole("article")).toHaveCount(4);
+    await expect(page.getByRole("article")).toHaveCount(5);
 
     // Playback is driven by an IntersectionObserver, so with scripting off the
     // `poster` still is what a visitor actually sees - it has to be there.
-    for (const name of ["Madar Wears", "La Glosse", "Loverboy Studio", "Almuharrami Legal"]) {
+    for (const name of [
+      "Madar Wears",
+      "La Glosse",
+      "Loverboy Studio",
+      "Almuharrami Legal",
+      "NERA",
+    ]) {
       const video = page.getByRole("article").filter({ hasText: name }).locator("video");
       await expect(video).toHaveCount(1);
       expect(await video.getAttribute("poster")).toBeTruthy();

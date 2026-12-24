@@ -34,6 +34,7 @@ export function ClientWorkGrid({ entries, framed = true }: ClientWorkGridProps) 
               href={entry.url}
               rel="noopener noreferrer"
               target="_blank"
+              title={entry.passwordProtected ? "Storefront password required" : undefined}
               tracking={{ type: "outbound_click", destination: entry.trackingId }}
             >
               <span aria-hidden="true">{EXTERNAL_ARROW}</span>

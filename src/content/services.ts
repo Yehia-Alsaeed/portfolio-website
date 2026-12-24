@@ -9,6 +9,7 @@ import loverboyStudioDesktop from "@/assets/client-work/loverboy-studio-desktop.
 import loverboyStudioMobile from "@/assets/client-work/loverboy-studio-mobile.jpg";
 import madarWearsDesktop from "@/assets/client-work/madar-wears-desktop.jpg";
 import madarWearsMobile from "@/assets/client-work/madar-wears-mobile.jpg";
+import neraDesktop from "@/assets/client-work/nera-desktop.jpg";
 
 export type ServiceOffer = {
   index: "01" | "02";
@@ -43,14 +44,17 @@ export type FixSectionContent = {
 export type ServiceFaqItem = { question: string; answer: string };
 
 type ClientWorkBase = {
-  name: "Madar Wears" | "La Glosse" | "Nexo" | "Loverboy Studio" | "Almuharrami Legal";
+  name: "Madar Wears" | "La Glosse" | "NERA" | "Nexo" | "Loverboy Studio" | "Almuharrami Legal";
   /** Small mono eyebrow above the client name. */
   sector: string;
   kind: "Shopify storefront" | "Creative studio site" | "Law firm website";
   /** One paragraph: what they needed, what I built, what it does now. */
   contribution: string;
   url: `https://${string}`;
-  trackingId: "madar-wears" | "la-glosse" | "nexo" | "loverboy-studio" | "almuharrami-legal";
+  trackingId:
+    "madar-wears" | "la-glosse" | "nera" | "nexo" | "loverboy-studio" | "almuharrami-legal";
+  /** The walkthrough is public, but the storefront is not yet a live homepage reference. */
+  passwordProtected?: true;
   /**
    * Withheld from the rendered page while still shipping as typed content.
    *
@@ -70,7 +74,7 @@ export type ClientWork = ClientWorkBase &
   (
     | {
         presentation: "captured";
-        mediaKey: "madar-wears" | "la-glosse" | "loverboy-studio" | "almuharrami-legal";
+        mediaKey: keyof typeof CLIENT_WORK_MEDIA;
       }
     | { presentation: "text-only" }
   );
@@ -79,7 +83,7 @@ export type Testimonial = { quote: string; attribution: string };
 
 export type ClientWorkMediaSet = {
   desktop: { src: StaticImageData; alt: string };
-  mobile: { src: StaticImageData; alt: string };
+  mobile?: { src: StaticImageData; alt: string };
   recording: { src: `/media/client-work/${string}.webm`; description: string };
 };
 
@@ -259,6 +263,18 @@ export const CLIENT_WORK = [
     url: "https://www.madarwears.com/",
   },
   {
+    contribution:
+      "I built NERA’s Shopify storefront around complete menswear looks. Shoppers can add an entire outfit to their bag from the homepage or follow a piece from the seasonal lookbook to its product page to choose a colour and size.",
+    kind: "Shopify storefront",
+    mediaKey: "nera",
+    name: "NERA",
+    passwordProtected: true,
+    presentation: "captured",
+    sector: "Menswear",
+    trackingId: "nera",
+    url: "https://jjsh4b-ad.myshopify.com/",
+  },
+  {
     // HIDDEN, NOT RETIRED - withheld from /services for now and due back
     // later. Keep this entry exactly as it is; see `hidden` on ClientWorkBase
     // before touching or removing anything here.
@@ -291,9 +307,7 @@ export const VISIBLE_CLIENT_WORK: readonly ClientWork[] = CLIENT_WORK.filter(
   (entry: ClientWork) => !entry.hidden,
 );
 
-export const CLIENT_WORK_MEDIA: Readonly<
-  Record<"madar-wears" | "la-glosse" | "loverboy-studio" | "almuharrami-legal", ClientWorkMediaSet>
-> = {
+export const CLIENT_WORK_MEDIA = {
   "almuharrami-legal": {
     desktop: { alt: "Almuharrami Legal desktop site", src: almuharramiLegalDesktop },
     mobile: { alt: "Almuharrami Legal mobile site", src: almuharramiLegalMobile },
@@ -330,6 +344,17 @@ export const CLIENT_WORK_MEDIA: Readonly<
       src: "/media/client-work/loverboy-studio.webm",
     },
   },
-};
+  nera: {
+    desktop: {
+      alt: "NERA menswear storefront featuring leather and denim outerwear",
+      src: neraDesktop,
+    },
+    recording: {
+      description:
+        "Muted walkthrough of the homepage, all seven pieces in New In, the Leather Overcoat product page, Our Story and the Winter 2026 lookbook.",
+      src: "/media/client-work/nera.webm",
+    },
+  },
+} as const satisfies Record<string, ClientWorkMediaSet>;
 
 export const TESTIMONIALS = [] as const satisfies readonly Testimonial[];

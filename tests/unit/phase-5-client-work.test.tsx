@@ -60,7 +60,10 @@ describe("Phase 5 client-work presentation", () => {
   it("renders every roster entry with safe external links and no embedded frames", () => {
     const { container } = render(<ClientWorkGrid entries={CLIENT_WORK} />);
 
-    expect(screen.getAllByRole("article")).toHaveLength(5);
+    expect(screen.getAllByRole("article")).toHaveLength(6);
+    expect(screen.getByRole("link", { name: "Open NERA" })).toHaveAccessibleDescription(
+      "Storefront password required",
+    );
     expect(screen.getByRole("link", { name: "Open Madar Wears" })).toHaveAttribute(
       "rel",
       "noopener noreferrer",
@@ -160,7 +163,7 @@ describe("Phase 5 client-work presentation", () => {
 
     const { container } = render(<ClientWorkGrid entries={CLIENT_WORK} />);
 
-    expect(container.querySelectorAll('img[src*="macbook"]')).toHaveLength(4);
+    expect(container.querySelectorAll('img[src*="macbook"]')).toHaveLength(5);
     expect(container.querySelector("video")).not.toBeNull();
   });
 
@@ -175,7 +178,7 @@ describe("Phase 5 client-work presentation", () => {
     const { container } = render(<ClientWorkGrid entries={CLIENT_WORK} framed />);
 
     const frames = container.querySelectorAll('img[src*="macbook"]');
-    expect(frames).toHaveLength(4);
+    expect(frames).toHaveLength(5);
     for (const frame of frames) {
       expect(frame).toHaveAttribute("aria-hidden", "true");
       expect(frame).toHaveAttribute("alt", "");

@@ -46,15 +46,16 @@ describe("Phase 5 services content", () => {
     expect(SERVICE_TEASERS).toEqual(SERVICE_OFFERS);
   });
 
-  it("lists the five client-work entries, captured for four and text-only for Nexo", () => {
+  it("lists five captured builds and the text-only Nexo entry", () => {
     expect(CLIENT_WORK.map(({ name }) => name)).toEqual([
       "Loverboy Studio",
       "Almuharrami Legal",
       "La Glosse",
       "Madar Wears",
+      "NERA",
       "Nexo",
     ]);
-    expect(CLIENT_WORK.filter(({ presentation }) => presentation === "captured")).toHaveLength(4);
+    expect(CLIENT_WORK.filter(({ presentation }) => presentation === "captured")).toHaveLength(5);
     expect(CLIENT_WORK.find(({ name }) => name === "Nexo")?.presentation).toBe("text-only");
   });
 
@@ -77,6 +78,7 @@ describe("Phase 5 services content", () => {
       "Almuharrami Legal",
       "La Glosse",
       "Madar Wears",
+      "NERA",
     ]);
     expect(VISIBLE_CLIENT_WORK.every(({ hidden }) => !hidden)).toBe(true);
   });
